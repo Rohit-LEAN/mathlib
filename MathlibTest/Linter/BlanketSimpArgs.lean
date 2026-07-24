@@ -80,3 +80,23 @@ private def myId (n : Nat) : Nat := n
 
 #guard_msgs in
 example (n : Nat) : myId n = n := by simp [myId]
+
+-- Unfolding a definition whose result type is a type variable with instance
+-- arguments is not linted either: the constant is not a proof, so it cannot be
+-- a rewrite with side conditions.
+
+private def fallback {α : Type} [Inhabited α] (_ : Nat) : α := default
+
+#guard_msgs in
+example : fallback 3 = (default : Nat) := by simp [fallback]
+
+-- A variable rewrite source whose type is fixed only matches subterms of that type
+-- family, so it is not linted.
+
+private theorem eq_nil_of_isEmpty {α : Type} [IsEmpty α] (l : List α) : l = [] := by
+  cases l with
+  | nil => rfl
+  | cons a _ => exact (IsEmpty.false a).elim
+
+#guard_msgs in
+example {β : Type} [IsEmpty β] (l : List β) : l = [] := by simp [eq_nil_of_isEmpty]

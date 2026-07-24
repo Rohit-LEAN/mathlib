@@ -62,24 +62,24 @@ private def rewriteSource? (concl : Expr) (rev : Bool) : Option Expr :=
     some (if rev then rhs else lhs)
   else if let some (_, lhs, _, rhs) := concl.heq? then
     some (if rev then rhs else lhs)
-  else if rev then
-    none
-  else if let some p := concl.not? then
-    some p
   else
-    some concl
+    none
 
 /--
 Checks whether using `declName` as a simp lemma matches every subterm while leaving
-side conditions for `simp` to discharge at each match: its rewrite source must be one
-of its universally quantified variables, and at least one instance-implicit argument
-or hypothesis must remain to be discharged.
+side conditions for `simp` to discharge at each match: it must be a proof of an
+equality between universally quantified variables of a universally quantified type,
+so that unification succeeds at subterms of any type, and at least one
+instance-implicit argument or hypothesis must remain to be discharged.
 -/
 def isBlanketRewrite (declName : Name) (rev : Bool) : MetaM Bool := do
   let ci ← getConstInfo declName
-  forallTelescopeReducing ci.type fun xs concl => do
+  unless ← isProp ci.type do return false
+  forallTelescope ci.type fun xs concl => do
     let some src := rewriteSource? concl rev | return false
     unless src.isFVar && xs.contains src do return false
+    let srcType ← src.fvarId!.getType
+    unless srcType.isSort || (srcType.isFVar && xs.contains srcType) do return false
     xs.anyM fun x => do
       if x == src then return false
       let fvarId := x.fvarId!
