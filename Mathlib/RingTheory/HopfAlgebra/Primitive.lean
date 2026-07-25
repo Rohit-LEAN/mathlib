@@ -72,11 +72,8 @@ negating the generators. -/
 theorem eq_antipodeAlgHomOp_of_primitives [HopfAlgebra R A] (S : A →ₐ[R] Aᵐᵒᵖ) {s : Set A}
     (adjoin_eq_top : Algebra.adjoin R s = ⊤) (prim : ∀ p ∈ s, IsPrimitiveElem R p)
     (S_apply : ∀ p ∈ s, S p = op (-p)) :
-    S = antipodeAlgHomOp R A := by
-  have h := eq_antipode_of_adjoin_eq_top_left (S₀ := (opLinearEquiv R).symm.toLinearMap ∘ₗ
-    S.toLinearMap) (by simp) (fun _ _ ↦ by simp) adjoin_eq_top
-    (fun p hp ↦ by simp [convMul_apply, prim p hp, S_apply p hp])
-  ext a
-  simpa using congr(op ($h a))
+    S = antipodeAlgHomOp R A :=
+  AlgHom.ext_of_adjoin_eq_top adjoin_eq_top fun p hp ↦ by
+    simp [S_apply p hp, (prim p hp).antipode_eq_neg]
 
 end HopfAlgebra

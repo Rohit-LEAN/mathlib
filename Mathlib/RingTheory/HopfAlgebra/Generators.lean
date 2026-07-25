@@ -22,14 +22,6 @@ antimultiplicative antipode data on generators.
 * `LinearMap.convMul_id_eq_one_of_adjoin_eq_top` and
   `LinearMap.id_convMul_eq_one_of_adjoin_eq_top`: a pointwise one-sided convolution inverse of
   the identity on generators is a global one.
-* `HopfAlgebra.eq_antipode_of_adjoin_eq_top_left` and
-  `HopfAlgebra.eq_antipode_of_adjoin_eq_top_right`: a one-sided convolution inverse of `id` on a
-  generating set is the antipode.
-
-## References
-
-* [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
-  (the discussion preceding Proposition 1.4.10)
 -/
 
 public section
@@ -118,30 +110,5 @@ noncomputable abbrev ofGenerators (S₀_one : S₀ 1 = 1) (S₀_mul : ∀ x y, S
     (id_convMul_eq_one_of_adjoin_eq_top S₀_one S₀_mul adjoin_eq_top id_convMul_S₀)
 
 end Construction
-
-section Uniqueness
-variable [Semiring A] [HopfAlgebra R A] {S₀ : A →ₗ[R] A} {s : Set A}
-
-/-- A unital antimultiplicative map that is a left convolution inverse of the identity on an
-algebra-generating set is the antipode. -/
-theorem eq_antipode_of_adjoin_eq_top_left (S₀_one : S₀ 1 = 1)
-    (S₀_mul : ∀ x y, S₀ (x * y) = S₀ y * S₀ x) (adjoin_eq_top : adjoin R s = ⊤)
-    (S₀_convMul_id : ∀ p ∈ s,
-      (toConv S₀ * toConv (.id : A →ₗ[R] A)) p = (1 : WithConv (A →ₗ[R] A)) p) :
-    S₀ = antipode R :=
-  eq_antipode_of_convMul_id_eq_one
-    (convMul_id_eq_one_of_adjoin_eq_top S₀_one S₀_mul adjoin_eq_top S₀_convMul_id)
-
-/-- A unital antimultiplicative map that is a right convolution inverse of the identity on an
-algebra-generating set is the antipode. -/
-theorem eq_antipode_of_adjoin_eq_top_right (S₀_one : S₀ 1 = 1)
-    (S₀_mul : ∀ x y, S₀ (x * y) = S₀ y * S₀ x) (adjoin_eq_top : adjoin R s = ⊤)
-    (id_convMul_S₀ : ∀ p ∈ s,
-      (toConv (.id : A →ₗ[R] A) * toConv S₀) p = (1 : WithConv (A →ₗ[R] A)) p) :
-    S₀ = antipode R :=
-  eq_antipode_of_id_convMul_eq_one
-    (id_convMul_eq_one_of_adjoin_eq_top S₀_one S₀_mul adjoin_eq_top id_convMul_S₀)
-
-end Uniqueness
 
 end HopfAlgebra
