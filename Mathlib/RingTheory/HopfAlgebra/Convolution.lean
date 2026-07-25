@@ -96,16 +96,16 @@ variable [Semiring C] [HopfAlgebra R C]
 end LinearMap
 
 namespace HopfAlgebra
-variable [Semiring C] [HopfAlgebra R C] {S₀ : C →ₗ[R] C}
+variable [Semiring C] [HopfAlgebra R C] {f : C →ₗ[R] C}
 
 /-- A left convolution inverse of the identity is the antipode. -/
-theorem eq_antipode_of_convMul_id_eq_one (h : toConv S₀ * toConv LinearMap.id = 1) :
-    S₀ = antipode R :=
+theorem eq_antipode_of_convMul_id_eq_one (h : toConv f * toConv LinearMap.id = 1) :
+    f = antipode R :=
   toConv_injective (left_inv_eq_right_inv h LinearMap.id_mul_antipode)
 
 /-- A right convolution inverse of the identity is the antipode. -/
-theorem eq_antipode_of_id_convMul_eq_one (h : toConv LinearMap.id * toConv S₀ = 1) :
-    S₀ = antipode R :=
+theorem eq_antipode_of_id_convMul_eq_one (h : toConv LinearMap.id * toConv f = 1) :
+    f = antipode R :=
   toConv_injective (left_inv_eq_right_inv LinearMap.antipode_mul_id h).symm
 
 end HopfAlgebra
