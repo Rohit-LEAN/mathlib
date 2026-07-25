@@ -16,16 +16,22 @@ a constructor for Hopf algebras generated as algebras by primitive elements.
 
 ## Main declarations
 
-* `IsPrimitiveElem.antipode_eq_neg`: the antipode sends primitive elements to their negation.
-* `IsPrimitiveElem.antipode`: the antipode preserves primitivity.
+* `Bialgebra.IsPrimitiveElem.antipode_eq_neg`: the antipode sends primitive elements to their
+  negation.
+* `Bialgebra.IsPrimitiveElem.antipode`: the antipode preserves primitivity.
 * `HopfAlgebra.ofPrimitives`: construct a Hopf algebra from a primitive-element generating set.
 * `HopfAlgebra.eq_antipodeAlgHomOp_of_primitives`: the antipode is the unique anti-algebra hom
   negating a primitive generating set.
+
+## References
+
+* [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
+  (Proposition 1.4.10 and the remark following Proposition 1.4.17)
 -/
 
 public section
 
-open HopfAlgebra LinearMap MulOpposite
+open Bialgebra HopfAlgebra LinearMap MulOpposite
 
 variable {R A : Type*} [CommSemiring R] [Ring A]
 
@@ -33,15 +39,16 @@ section
 variable [HopfAlgebra R A] {a : A}
 
 /-- The antipode of a Hopf algebra sends primitive elements to their negation. -/
-@[simp] theorem IsPrimitiveElem.antipode_eq_neg (ha : IsPrimitiveElem R a) : antipode R a = -a := by
+@[simp] theorem Bialgebra.IsPrimitiveElem.antipode_eq_neg (ha : IsPrimitiveElem R a) :
+    antipode R a = -a := by
   simpa [ha, eq_neg_iff_add_eq_zero] using mul_antipode_rTensor_comul_apply (R := R) a
 
 /-- The antipode preserves primitivity. -/
-protected lemma IsPrimitiveElem.antipode (ha : IsPrimitiveElem R a) :
+protected lemma Bialgebra.IsPrimitiveElem.antipode (ha : IsPrimitiveElem R a) :
     IsPrimitiveElem R (antipode R a) := ha.antipode_eq_neg ▸ ha.neg
 
 /-- The antipode is involutive on primitive elements. -/
-lemma IsPrimitiveElem.antipode_antipode (ha : IsPrimitiveElem R a) :
+lemma Bialgebra.IsPrimitiveElem.antipode_antipode (ha : IsPrimitiveElem R a) :
     antipode R (antipode R a) = a := by simp [ha.antipode_eq_neg, ha.neg.antipode_eq_neg]
 
 end

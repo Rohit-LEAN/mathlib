@@ -15,8 +15,8 @@ This file defines primitive elements in a bialgebra, i.e. elements `a` such that
 
 ## Main declarations
 
-* `IsPrimitiveElem R a`: `a` is a primitive element of the `R`-bialgebra.
-* `primitiveSubmodule R A`: The submodule of primitive elements of `A`.
+* `Bialgebra.IsPrimitiveElem R a`: `a` is a primitive element of the `R`-bialgebra.
+* `Bialgebra.primitiveSubmodule R A`: The submodule of primitive elements of `A`.
 
 ## TODO
 
@@ -27,6 +27,10 @@ This file defines primitive elements in a bialgebra, i.e. elements `a` such that
   cocommutative connected bialgebra generate it as the universal enveloping of a Lie algebra.
 * Generalize to `(g, h)`-skew-primitive elements `Δ a = a ⊗ₜ g + h ⊗ₜ a` for group-like `g`, `h`
   over a plain coalgebra, of which primitivity is the `(1, 1)` case over a bialgebra.
+
+## References
+
+* [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
 -/
 
 public section
@@ -34,6 +38,8 @@ public section
 open Coalgebra TensorProduct
 
 variable {F R A B : Type*}
+
+namespace Bialgebra
 
 section Semiring
 variable [CommSemiring R] [Semiring A] [Bialgebra R A] [Semiring B] [Bialgebra R B] {a b : A}
@@ -107,3 +113,5 @@ lemma IsPrimitiveElem.commutator (ha : IsPrimitiveElem R a) (hb : IsPrimitiveEle
     by simp [ha, hb, add_mul, mul_add, sub_tmul, tmul_sub]; abel⟩
 
 end Ring
+
+end Bialgebra
