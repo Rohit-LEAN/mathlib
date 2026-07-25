@@ -159,7 +159,7 @@ lemma nullMeasurableSpace_le [msα : MeasurableSpace α] {μ : Measure α} :
   fun s hs ↦ ⟨s, hs, ae_eq_refl s⟩
 
 lemma divergentSet_zero_meas_of_condexp_neg [hμ : IsProbabilityMeasure μ]
-    (h : ∀ᵐ x ∂μ, (μ[g | invariants f]) x < 0) (hf : MeasurePreserving f μ μ)
+    (h : ∀ᵐ x ∂μ, μ[g|invariants f] x < 0) (hf : MeasurePreserving f μ μ)
     (hg : Integrable g μ) (hg' : Measurable g) :
     μ (divergentSet f g) = 0 := by
   have pos : ∀ᵐ x ∂μ.restrict (divergentSet f g), 0 < -(μ[g|invariants f]) x :=
