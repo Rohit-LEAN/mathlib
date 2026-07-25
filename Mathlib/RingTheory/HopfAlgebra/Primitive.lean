@@ -26,7 +26,7 @@ a constructor for Hopf algebras generated as algebras by primitive elements.
 ## References
 
 * [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
-  (Proposition 1.4.10 and the remark following Proposition 1.4.17)
+  (Proposition 1.4.17 and the remark following it)
 -/
 
 public section

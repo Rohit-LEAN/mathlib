@@ -26,14 +26,10 @@ antimultiplicative antipode data on generators.
   `HopfAlgebra.eq_antipode_of_adjoin_eq_top_right`: a one-sided convolution inverse of `id` on a
   generating set is the antipode.
 
-This extension principle is the standard technique for equipping a bialgebra presented by
-generators and relations with an antipode (e.g. universal enveloping algebras and quantized
-enveloping algebras), where it is usually invoked silently; the uniqueness direction is made
-explicit in the discussion preceding Proposition 1.4.10 of [GrinbergReiner2020].
-
 ## References
 
 * [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
+  (the discussion preceding Proposition 1.4.10)
 -/
 
 public section

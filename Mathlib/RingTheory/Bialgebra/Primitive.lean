@@ -27,10 +27,6 @@ This file defines primitive elements in a bialgebra, i.e. elements `a` such that
   cocommutative connected bialgebra generate it as the universal enveloping of a Lie algebra.
 * Generalize to `(g, h)`-skew-primitive elements `Δ a = a ⊗ₜ g + h ⊗ₜ a` for group-like `g`, `h`
   over a plain coalgebra, of which primitivity is the `(1, 1)` case over a bialgebra.
-
-## References
-
-* [D. Grinberg, V. Reiner, *Hopf algebras in combinatorics*][GrinbergReiner2020]
 -/
 
 public section
@@ -45,7 +41,7 @@ section Semiring
 variable [CommSemiring R] [Semiring A] [Bialgebra R A] [Semiring B] [Bialgebra R B] {a b : A}
 
 variable (R) in
-/-- An element `a` of a bialgebra is *primitive* if `Δ a = a ⊗ₜ 1 + 1 ⊗ₜ a` and `ε a = 0`,
+/-- An element `a` of a bialgebra is primitive if `Δ a = a ⊗ₜ 1 + 1 ⊗ₜ a` and `ε a = 0`,
 where `ε` and `Δ` are the counit and comultiplication respectively. -/
 @[mk_iff]
 structure IsPrimitiveElem (a : A) : Prop where
