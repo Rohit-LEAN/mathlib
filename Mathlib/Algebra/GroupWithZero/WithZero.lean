@@ -422,6 +422,10 @@ lemma log_pow : ∀ (x : Mᵐ⁰) (n : ℕ), log (x ^ n) = n • log x
   | 0, n + 1 => by simp
   | (x : Multiplicative M), n => rfl
 
+lemma toAdd_unzero {x : Mᵐ⁰} (hx : x ≠ 0) : Multiplicative.toAdd (unzero hx) = log x := by
+  lift x to Multiplicative M using hx
+  rfl
+
 end AddMonoid
 
 section AddGroup

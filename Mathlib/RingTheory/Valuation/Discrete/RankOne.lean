@@ -88,22 +88,11 @@ lemma valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective (hsurj : F
   split_ifs with h0 <;>
   simp only [MonoidWithZeroHom.coe_ofClass] at h0
   · simp [h0]
-  · simp only [WithZero.map'_coe, MonoidHom.coe_coe]
-    conv_rhs => rw [← coe_unzero h0]
-    rw [WithZero.coe_inj, ← (MulEquiv.injective (intEquivOfZPowersEqTop _
-      (Subgroup.zpowers_inv (g := hv.generator') ▸ hv.generator'_zpowers_eq_top))).eq_iff,
-      MulEquiv.apply_symm_apply]
+  · rw [WithZero.map'_coe, ← coe_unzero h0, WithZero.coe_inj,
+      ← (MulEquiv.injective (intEquivOfZPowersEqTop _
+      (Subgroup.zpowers_inv (g := hv.generator') ▸ hv.generator'_zpowers_eq_top))).eq_iff]
     ext
-    simp only [Units.val_mk0, intEquivOfZPowersEqTop_apply, inv_zpow', generator',
-      SubgroupClass.coe_zpow]
-    have hg : hv.generator = Units.mk0 (WithZero.exp (-1 : ℤ) : ℤᵐ⁰) (by simp) :=
-      generator_eq_exp_neg_one_of_surjective hsurj
-    rw [hg]
-    conv_lhs => rw [MonoidWithZeroHom.coe_ofClass, ← coe_unzero h0]
-    simp only [coe_unzero, Int.reduceNeg, exp_neg, zpow_neg, Units.val_inv_eq_inv_val,
-      Units.val_zpow_eq_zpow_val, Units.val_mk0, inv_zpow', ← exp_zsmul, Int.zsmul_eq_mul, mul_one,
-      inv_inv]
-    simp [WithZero.exp]
+    simp [generator', generator_eq_exp_neg_one_of_surjective hsurj, toAdd_unzero h0, exp_log h0]
 
 end WithZeroMulInt
 
