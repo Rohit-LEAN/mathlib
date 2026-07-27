@@ -5,7 +5,8 @@ Authors: Oliver Nash
 -/
 module
 
-public import Mathlib.Algebra.Lie.Basis.Basic
+public import Mathlib.Algebra.Lie.Basis.Prod
+public import Mathlib.Algebra.Lie.CartanCriterion
 public import Mathlib.Algebra.Lie.Weights.RootSystem
 public import Mathlib.LinearAlgebra.RootSystem.BaseExists
 public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
@@ -20,12 +21,17 @@ public import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
 
 noncomputable section
 
-namespace LieAlgebra.Basis
+namespace LieAlgebra
 
 open AddSubmonoid Function IsKilling LieModule LieSubalgebra Matrix Set
 
-variable {ι K L : Type*} [Fintype ι] [Field K] [CharZero K] [LieRing L] [LieAlgebra K L]
-  [FiniteDimensional K L] {H : LieSubalgebra K L} (b : Basis ι H)
+variable {K L : Type*} [Field K] [CharZero K]
+  [LieRing L] [LieAlgebra K L] [FiniteDimensional K L]
+  {H : LieSubalgebra K L}
+
+namespace Basis
+
+variable {ι : Type*} [Fintype ι] (b : Basis ι H)
 
 /-- The elements `LieAlgebra.Basis.baseSupp` as roots in the sense of `LieSubalgebra.root`. -/
 def baseSupp' (i : ι) :
@@ -121,4 +127,60 @@ lemma cartanMatrix_base_eq :
   rw [reindex_apply, submatrix_apply, RootPairing.Base.algebraMap_cartanMatrixIn_apply]
   simp [← Weight.coe_coe]
 
-end LieAlgebra.Basis
+end Basis
+
+variable [H.IsCartanSubalgebra] [IsTriangularizable K H L]
+
+/-- Choose arbitrary elements of root spaces to upgrade a base for the root system of a Lie algebra
+to as basis for the Lie algebra. -/
+@[simps!] def basisOfBase [IsKilling K L] (b : (rootSystem H).Base) :
+    Basis b.support H where
+  A := b.cartanMatrix
+  h i := (rootSystem H).coroot i
+  e i :=
+    letI α : Weight K H L := i.val.val
+    have hα : α.IsNonZero := by sorry
+    (exists_isSl2Triple_of_weight_isNonZero hα).choose_spec.choose
+  f i :=
+    letI α : Weight K H L := i.val.val
+    have hα : α.IsNonZero := by sorry
+    (exists_isSl2Triple_of_weight_isNonZero hα).choose_spec.choose_spec.choose
+  cartan_eq_lieSpan := by
+    -- Some of this should be separate lemma(s)
+    suffices lieSpan K H (range (rootSystem H).coroot) = ⊤ by
+      refine le_antisymm ?_ ?_
+      · rw [← H.comap_lieSpan_range_eq, comap_incl_eq_top] at this
+        -- Oh I should be working with the span over the support of the base
+        have aux := b.span_coroot_support
+        -- Urgh this has become a PITA. Should be much easier: think about upstream API.
+        sorry
+      · rw [lieSpan_le]
+        rintro - ⟨i, rfl⟩
+        simp
+    rw [← toSubmodule_inj, top_toSubmodule,
+      ← RootPairing.IsRootSystem.span_coroot_eq_top (P := rootSystem H)]
+    apply coe_lieSpan_eq_span_of_forall_lie_eq_zero
+    rintro - ⟨i, rfl⟩ - ⟨j, rfl⟩
+    simp only [rootSystem_coroot_apply, trivial_lie_zero]
+  span_ef := sorry
+  linInd := b.linearIndepOn_coroot.map_injOn H.incl.toLinearMap <| by simp
+  nondegen := b.cartanMatrix_nondegenerate
+  sl2 := sorry
+  lie_h_h i j := by simp [← coe_bracket, trivial_lie_zero]
+  lie_h_e := sorry
+  lie_h_f := sorry
+  lie_e_f_ne := sorry
+
+open scoped Classical in
+/-- Lie algebras with equivalent root systems are equivalent. -/
+def equivOfRootSystemEquiv {L₂ : Type*} [LieRing L₂] [LieAlgebra K L₂] [FiniteDimensional K L₂]
+    {H₂ : LieSubalgebra K L₂} [H₂.IsCartanSubalgebra] [IsTriangularizable K H₂ L₂]
+    [IsSimple K L] [IsSimple K L₂]
+    (e : (rootSystem H).Equiv (rootSystem H₂)) :
+    L ≃ₗ⁅K⁆ L₂ :=
+  let b := (rootSystem H).nonempty_base.some
+  have hA : (basisOfBase b).A.reindex (b.support_map_equiv e) (b.support_map_equiv e) =
+    (basisOfBase (b.map e)).A := by simp [b.cartanMatrix_of_equiv e]
+  LieAlgebra.Basis.equivOfReindex _ _ _ hA
+
+end LieAlgebra
