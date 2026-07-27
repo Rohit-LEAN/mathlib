@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2024 Markus Himmel. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Markus Himmel
+Authors: Markus Himmel, Emily Riehl
 -/
 module
 
@@ -21,10 +21,6 @@ the category of elements of `A` has limits of shape `I` and the forgetful functo
 ## Further results
 
 - If `A` is (co)representable, then `A.Elements` has an initial object.
-
-## TODOs
-
-- Show that `A` is (co)representable if `A.Elements` has an initial object.
 
 -/
 
@@ -134,5 +130,54 @@ instance {F : C ⥤ Type*} [F.IsCorepresentable] : HasInitial F.Elements :=
 end Initial
 
 end CategoryOfElements
+
+namespace Functor
+
+/-- An initial object in the category `F.Elements` of a covariant functor defines a
+corepresentation for that functor. -/
+def CorepresentableBy.ofIsInitial {F : C ⥤ Type w} {E : Elements F} (he : IsInitial E) :
+    CorepresentableBy F E.fst where
+  homEquiv :=
+    { toFun f := F.map f E.snd
+      invFun y := (he.to ⟨_, y⟩).val
+      left_inv f := Subtype.ext_iff.mp (he.hom_ext (he.to ⟨_, F.map f E.snd⟩) ⟨f, rfl⟩)
+      right_inv y := (he.to ⟨_, y⟩).prop }
+
+lemma isCorepresentable.ofHasInitial (F : C ⥤ Type w) [HasInitial (Elements F)] :
+    IsCorepresentable F where
+  has_corepresentation :=
+    ⟨(⊥_ F.Elements).fst,
+      (Nonempty.intro (CorepresentableBy.ofIsInitial initialIsInitial))⟩
+
+theorem isCorepresentable_iff_hasInitial (F : C ⥤ Type w) :
+    HasInitial (Elements F) ↔ IsCorepresentable F where
+  mp _ := isCorepresentable.ofHasInitial F
+  mpr _ := inferInstance
+
+/-- An initial object in the category `F.Elements` of a contravariant functor defines a
+representation for that functor. -/
+def RepresentableBy.ofIsInitial {F : Cᵒᵖ ⥤ Type w} {E : Elements F} (he : IsInitial E) :
+    RepresentableBy F (E.fst.unop) where
+  homEquiv :=
+    { toFun f := F.map f.op E.snd
+      invFun y := (he.to ⟨_, y⟩).val.unop
+      left_inv f := by
+        have :=
+          Subtype.ext_iff.mp (he.hom_ext (he.to ⟨_, F.map f.op E.snd⟩) ⟨f.op, rfl⟩)
+        simp only [this, Quiver.Hom.unop_op]
+      right_inv y := (he.to ⟨_, y⟩).prop }
+
+lemma isRepresentable.ofHasInitial (F : Cᵒᵖ ⥤ Type w) [HasInitial (Elements F)] :
+    IsRepresentable F where
+  has_representation :=
+    ⟨(⊥_ F.Elements).fst.unop,
+      (Nonempty.intro (RepresentableBy.ofIsInitial initialIsInitial))⟩
+
+theorem isRepresentable_iff_hasInitial (F : Cᵒᵖ ⥤ Type w) :
+    HasInitial (Elements F) ↔ IsRepresentable F where
+  mp _ := isRepresentable.ofHasInitial F
+  mpr _ := inferInstance
+
+end Functor
 
 end CategoryTheory
